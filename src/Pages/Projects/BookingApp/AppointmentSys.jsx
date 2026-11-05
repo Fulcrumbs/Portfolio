@@ -5,7 +5,7 @@ import BookingDisplay from "./Components/BookingDisplay";
 import BookingSelector from "./Components/BookingSelector";
 import { DatabaseContext } from "./Services/BookingContext";
 import LoginPage from "./Components/LoginPage";
-import './AppointmentSys.css'
+import styles from './AppointmentSys.module.css'
 
 
 function BookingApp(){
@@ -42,7 +42,7 @@ function BookingApp(){
         {loginStatus !== true ? 
             <LoginPage setLoginStatus={setLoginStatus}/>
         :
-        <div className="appointments"> 
+        <div className={styles.appointments}> 
             <DatabaseContext.Provider value={contextValues}>
                 <FormSection/>
                 <BookingSelector/>

@@ -1,5 +1,5 @@
 import axios from "axios";
-import { DailyTable, Food} from "./HealthApp";
+import { DailyTable, Entries, Food} from "./HealthApp";
 
 const api = axios.create({
     baseURL: import.meta.env.DEV ? '/' : import.meta.env.VITE_BACKEND_URL
@@ -27,9 +27,9 @@ export const addFood = async() =>{
     }
 }
 
-export const fetchLogs = async(): Promise<DailyTable[]> => {
+export const fetchLogs = async({userID} : {userID: number}): Promise<DailyTable[]> => {
     try{
-    const response = await api.get(`/api/IntakeLogs`);
+    const response = await api.get(`/api/userLogs`, {params: {id: userID}});
     return Array.isArray(response.data) ? response.data : [];
     }
     catch(error){
@@ -38,6 +38,17 @@ export const fetchLogs = async(): Promise<DailyTable[]> => {
     }
 };
 
+export const fetchEntries = async({logID} : {logID: number}): Promise<Entries[]> => {
+    try{
+        const response = await api.get(`/api/logEntries`, {params: {id: logID}});
+        return Array.isArray(response.data) ? response.data : [];
+    }
+    catch(error){
+        console.log(error);
+        throw error;
+    }
+}
+ 
 export const createLog = async() =>{
     try{
 
@@ -49,7 +60,7 @@ export const createLog = async() =>{
 
 export const deleteLog = async({selected}: {selected:DailyTable}) =>{
     try{
-        await api.delete('', {params : {id: selected.id}});
+        await api.delete('', {params : {id: selected.logID}});
     }
     catch(error){
        console.log(error) 

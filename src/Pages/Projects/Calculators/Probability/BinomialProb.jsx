@@ -10,18 +10,21 @@ export default function BinomialProb(){
     })
     const [answer, setAnswer] = useState();
 
-    function calcBinominalProbability({attempts, probability, successes}){
+    function calcBinomialProbability({attempts, probability, successes}){
         const n = Number(attempts);
         const p = Number(probability);
         const k = Number(successes);
-        return coefficient(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
+        return binomialCoefficient(n, k) * Math.pow(p, k) * Math.pow(1 - p, n - k);
         /*
         Full formula: P(X=k)= (n choose k) * p^k * (1-p)^(n-k)
+
+        (1-p) is the probability of failure.
+        p^
         */
     }
 
-    function coefficient(n, k) {
-        if (k < 0 || k > n) return 0; //Obviously cannot have more success than your attempts
+    function binomialCoefficient(n, k) {
+        if (k < 0 || k > n) return 0; //Obviously cannot have more successes than your attempts
         if (k === 0 || k === n) return 1;
         if (k > n - k) k = n - k;
         let result = 1;
@@ -40,7 +43,7 @@ export default function BinomialProb(){
     }
     function handleSubmit(e){
         e.preventDefault();
-        const result = calcBinominalProbability(formData)
+        const result = calcBinomialProbability(formData)
         setAnswer(result.toFixed(6))
         return
     }
@@ -62,7 +65,9 @@ export default function BinomialProb(){
                 <input type="number" onChange={handleChange} name='successes' placeholder="Number of Successes"/>
                 <button>Submit</button>
             </form>
-            <p>Answer:{answer}</p>
+            <p>Chance of happening *exactly* {formData.successes} time{`(s)`} in {formData.attempts} attempts: {answer}%</p>
+            <p>Chance of happening a minimum{`(≥)`} of  {formData.successes} times{`(s)`} in {formData.attempts}</p>
+            <p>Chance of happening a maximum{`(≤)`} of {formData.successes} times{`(s)`} in {formData.attempts}</p>
         </div>
     )
 }

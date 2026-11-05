@@ -1,10 +1,11 @@
 import { useContext} from "react"
 import { DatabaseContext } from "../Services/BookingContext";
+import styles from "../AppointmentSys.module.css"
 
 export default function BookingDisplay(){
     const {booking} = useContext(DatabaseContext);
     return(
-        <div className="display">
+        <div className={styles.display}>
             <h1>Booking Details:</h1>
             {booking !== undefined && booking.length > 0 ? ( //booking is defined and has elements
                 <ul>

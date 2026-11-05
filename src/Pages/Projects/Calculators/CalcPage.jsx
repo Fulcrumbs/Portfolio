@@ -25,10 +25,9 @@ export default function CompiledCalcFunctions(){
     return(
         <div className={styles.page}>
             <IncompleteBanner/>
-            <div id="GA" className={activeComponent.GA ? styles.active : styles.inactive } onClick={clickHandler}>
-                {/* <GenshinArtifact/> */}
-               {activeComponent.GA ?  <GenshinArtifact/> : <label style={{gridArea: 'inactiveGA'}}>Genshin Application</label>}
-            </div>
+            {/* <div id="GA" className={activeComponent.GA ? styles.active : styles.inactive } onClick={clickHandler}>
+               {activeComponent.GA ?  <GenshinArtifact/> : <label style={{gridArea: 'inactiveGA'}}>Genshin Artifacts</label>}
+            </div> */}
             
             <div id="BP" className={activeComponent.BP ? styles.active : styles.inactive} onClick={clickHandler}>
                 {activeComponent.BP ? <BinomialProb/> : <label style={{gridArea: 'inactiveBP'}}>Binominal Probability Calculator</label>}

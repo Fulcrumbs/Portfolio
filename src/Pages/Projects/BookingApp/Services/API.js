@@ -8,7 +8,7 @@ export async function fetchBooking({setBooking}){
     api.get(`/api/appointment`)
     .then((response) =>{
         console.log('fetch response', response.data)
-        setBooking(Array.isArray(response.data)? response.data : [])
+        setBooking(Array.isArray(response.data) ? response.data : [])
     })
     .catch((error)=>{
         console.error('Error retreiving booking data: ', error)

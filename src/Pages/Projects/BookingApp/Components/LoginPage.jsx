@@ -1,4 +1,5 @@
 import { useState } from "react"
+import styles from "../AppointmentSys.module.css/"
 
 export default function LoginPage({setLoginStatus}){
     
@@ -23,9 +24,9 @@ export default function LoginPage({setLoginStatus}){
     }
 
     return(
-        <div className="loginPage">
+        <div className={styles.loginPage}>
             <h1>Welcome to Jason's Booking application</h1>
-        <form onSubmit={handleSubmit} className="loginBar" >
+        <form onSubmit={handleSubmit} className={styles.loginBar} >
             <input name="username" placeholder="Username" onChange={handleChange}></input>
             <input name="password" placeholder="Password" onChange={handleChange}></input>
             <button>Login</button>

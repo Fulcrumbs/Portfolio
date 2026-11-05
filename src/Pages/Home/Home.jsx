@@ -9,23 +9,18 @@ function ResumePage () {
                 <h1>Welcome, Thanks for visiting!</h1>
                 <br/>
                 <p>
-                    I appreciate your visit to my portfolio site, my training ground, I like to display the nitty-gritty, messy, practical.. uh practice, 
+                    I appreciate your visit to my portfolio site, I'm an open book, all the nitty-gritty, messy, practical.. uh practice is on display, 
                     getting the reps in and prettying it up over time.
-                <br/>
-            
-                    I love working with data for record-keeping and organisation. 
-                    Making functional applications that solves the problem of that intitial motivational friction is my goal.
+                <br/><br/>
+                    Programming is just really cool, it's genuinely amazing and awe-inspiring what mankind has been able to accomplish and create with it, 
+                    we have the opportunity to walk the path the giants of the past have laid for the future generations.<br/><br/>
+                    No matter how small, I hope to leave my contributions as well, making functional applications that solve the problem of intitial 
+                    motivational friction for individuals to help others or themselves is my motivation.
                 <br/>
                     {/* CSS not a strong interest for me
                     BUT... Spending hours trying to work out how to move something to a specific area, how to
                     resize something consistently across screen sizes, what kind of colours I should use and why something is off by ONE pixel has 
-                    made for an intense learning experience and I'm definitely getting better at it now that I'm trying to prepare the site for show.         */}
-            
-                <br/>
-                
-                    Currently working on making my site more responsive for mobile, stumbled upon the concept of 
-                    Mobile First Development and it spoke a lot of sense to me.  
-                    I'm always breaking and fixing a lot of stuff but progress is progress {`:)`}
+                    made for an intense learning experience and I'm definitely getting better at it now that I'm trying to prepare the site for show.*/}
                 </p>
             </div>
             <div className={styles.section}>
@@ -34,13 +29,13 @@ function ResumePage () {
                     <img className={styles.profileImage}
                     src="https://images.unsplash.com/photo-1734004997284-475f71f8e161?fm=jpg&q=60&w=3000&ixlib=rb-4.0.3&ixid=M3wxMjA3fDB8MHxwaG90by1wYWdlfHx8fGVufDB8fHx8fA%3D%3D" 
                     alt="Pic"/>
-                    My name is Jason and I'm a Disability Support Worker of 10 years. It has been a life enriching and character growing career.<br/>
-                    I have completed a Cert IV in IT{`(Programming)`} through online study with TAFE and continue to work in my support role 
+                    My name is Jason and currently a Disability Support Worker of 10 years. It has been a life enriching and character growing career.<br/>
+                    I have completed a Cert IV in IT{`(Programming)`} through online study with TAFE and continue to support individuals within my role 
                     while participating in self-directed learning and searching for an opportunity within software development. 
                         <br/><br/>
                     As an aspiring developer and pragmatic learner, I have focused my learning in a multitude of software development areas and 
                     I'd love to get hands-on and experience real world workflows and software utilization.
-                    It's a really interesting field that is surprisingly relaxing and trance like to learn about and would love to be apart of professionally.
+                    It's a extremely interesting field that is unbelievably deep and would love to be apart of it professionally.
                 </p>
             </div>
             <div className={styles.section} >
@@ -50,7 +45,7 @@ function ResumePage () {
                     Python, HTML, CSS and JavaScript skills.<br/>
         
                     Here are some of the languages, libraries, tools and frameworks I've gained experience and understanding in so far:<br/>
-                    {`(Yes, I sought out as many svg icons as I could so I too could do the cool scrolling thing, all the cool kids seem to be doing it.`}
+                    {`(Yes, I sought out as many svg icons as I could so I too could do the cool scrolling thing. All the cool kids seem to be doing it.`}
                 </p>
                 <CarouselScroll/>
                 <br/>
@@ -63,11 +58,11 @@ function ResumePage () {
                             <img className={styles.projectPreview} src={'/Assets/Images/Screenshot 2026-09-26 190236.jpg'}/>
                         </a>
                         <p>
-                            This is my spin on a Kanban Task Manager, stylized UI in tribute to one of my favourite videogames from my adolescence.<br/>
-                            This one actually started of as my attempt at a to-do list, as is a commonly recommended beginner project. <br/>
-                            However, I thought the idea of being able to organize and prioritize tasks would be neat and the memory of a quest log popped into my head.<br/>
-                            It ended up being a kind of Kanban board in concept before I had even heard of the word 'Kanban'.<br/> 
-                            I'm pretty happy with its implementation for now it's not perfect but 'good enough' to move back {`(or forward)`} to some of my other projects.<br/> 
+                            My spin on a Kanban Task Manager, stylized in tribute to my favourite videogame from my adolescence.<br/>
+                            Started of as my attempt at a to-do list, a commonly recommended beginner project. <br/>
+                            However, the idea of being able to organize and prioritize tasks by moving elements around the screen made its way into my head.<br/>
+                            It ended up being a kind of Kanban board before I had even heard of them.<br/> 
+                            I'm pretty happy with its implementation for now.<br/> 
                         </p>
                     </div>
                             {/* <ul>
@@ -76,19 +71,20 @@ function ResumePage () {
                             <li>Uses dnd-kit to allow users to prioritize and arrange them into columns.</li>
                             <li>Allows the ability to rearrange tasks in their columns through defined droppable areas and sortable components.</li>
                             <li>Basic CRUD operations on tasks.</li>
-                            </ul> */}
+                            </ul> {//it's not perfect but 'good enough' to move back {`(or forward)`} to some of my other projects.<br/>}*/}
                        
                     
                     <div className={styles.card}>
                         <a className={styles.imageOverlayWrapper} href="/HealthApp/HealthApp.tsx">
-                            <h3>Diet Macronutrient and Calorie Tracker</h3>
+                            <h3>Calorie and Macronutrient Tracker</h3>
                             <img className={styles.projectPreview} src={'/Assets/Images/DietTracker.png'}/>
                         </a>
 
                         <p>
-                            This is still a work in progress. Using this as a learning exercise to implement database normalization which was spoken about briefly
-                            and as to practice and learn TypeScript. Hoping to have this completed as my next fully functioning application for real world use. 
-                            The problem I'm solving? Ease of use, I've found other trackers tedious to use and I hope to make one that requires as little input as possible.
+                            My current work in progress.<br/> Using this as the next step in implementing more complex database functionality as well as 
+                            learning TypeScript.<br/>
+                            I've found other trackers tedious to use and I want to create one that makes the process as silky smooth as possible to 
+                            reduce the friction against consistency.
                         </p>
                         
                         

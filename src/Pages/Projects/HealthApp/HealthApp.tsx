@@ -1,14 +1,28 @@
-import {QueryClient , QueryClientProvider, useQuery, UseQueryResult} from '@tanstack/react-query'
-import {fetchFood, fetchLogs} from './API.js'
+import {QueryClient , QueryClientProvider, useMutation, useQuery, UseQueryResult} from '@tanstack/react-query'
+import {fetchEntries, fetchFood, fetchLogs} from './API.js'
 import styles from "./HealthApp.module.css"
-import { Dispatch, SetStateAction, useEffect, useState } from 'react';
+import { ChangeEvent, Dispatch, SetStateAction, useEffect, useState } from 'react';
 import React from 'react';
+
+/**
+ * So my querying has to go like this:
+ * 
+ * User? fetch * logs using their id.
+ * default display table will be log_id where date === currentDate.
+ * 
+ * if creationDate != currentDate run query to grab all entries 
+ * 
+ */
+
+//todo create a way to duplicate input field, cloneElement is not recommended. 'Not found' if not in database. function quantity*values
+//todo make inputrow display at least min 1 row and able to display the loaded table rows.
+
 
 const queryClient = new QueryClient();
 
 //interface is like a blueprint for how an object should look, what keys it will have and what types those keys will be.
 export interface Food{
-    id: number;
+    consumableID: number;
     name: string;
     calories: number;
     protein: number;
@@ -24,21 +38,24 @@ interface FoodQueryProp{
 //   AllEntries: Array<DailyTable[]>
 // }
 //Could be useful if I decide to use localStorage?
-
-export interface DailyTable{
-  id: string; // This will be the date of creation, since it's the id, only one for each day should be able to exist.
-  rows: Row[]; 
-  //each row will be made of two numbers [[1, 3.4], [3 , 4.5]] being like id and serving size. 
-  //With that info the calorietotal column can be obtained by querying the id and retunring the calories column
-  totals: Totals; 
+//each row will be made of two numbers [[1, 3.4], [3 , 4.5]] being like id and serving size. 
+  //With that info the calorietotal column can be obtained by querying the id and retunring the calories column 
   //Similar here, becomes redundant because we can add up all the calorietotal columns similar to the above.
-  //query table, return all rows
-  
+  //query table, return all rows 
+export interface DailyTable{
+  logID: number; 
+  creationDate: string; 
+}
+interface DailyTableQueryProp{
+  query: UseQueryResult<DailyTable[]>
 }
 
-interface Row{
-  id: number;
-  servingsize: number;
+export interface Entries{
+  entryID: number;
+  servingSize: number;
+}
+interface EntriesQueryProp{
+  query: UseQueryResult<Entries[]>
 }
 
 interface Totals{
@@ -74,62 +91,92 @@ function RemoveRow(){
 }
 
 function LogDisplay() {
+  const date = new Date()
+  const currentDate = date.toLocaleDateString()
+  const [selectedTable, setSelectedTable] = useState({
+    logID: 1, //Can't really hardcode this
+    creationDate: currentDate
+  })
+  const mockUser = {
+    userID: 0,
+    name: 'Jason'};
+
   const foodQuery = useQuery({
     queryKey: ['foodData'],
     queryFn: fetchFood
   })  
   const logQuery = useQuery({
-    queryKey: ['tableLogs'],
-    queryFn: fetchLogs
+    queryKey: ['tableLogs', mockUser.userID],
+    queryFn: () => fetchLogs({userID: mockUser.userID})
+  })
+  // const displayTable = { // logQuery.data?.find(table => table.id === currentTable)
+  //     id: logQuery.logID || 0,
+  //     dateCreated: logQuery.creationDate || currentDate
+  //   }
+
+
+  const entries = useQuery({
+    queryKey:['entries', selectedTable.logID],
+    queryFn: () => fetchEntries({logID: selectedTable.logID})
+ })
+
+  const saveTableandEntries = useMutation({
+    // mutationFn: () => save()
   })
 
-  
-  const date = new Date()
-  const todaysDate = date.toLocaleDateString()
-  
-  const [currentTable, setCurrentTable] = useState('')
-  const displayTable = logQuery.data?.find(table => table.id === currentTable)
+  // const logEntries = {
+  //   itemID : entries.entryID,
+  //   servingSize: entries.servingSize
+  // }
 
-  useEffect(() => {
-    LoadTable() //setCurrentTable(table)
-  },[])
 
+  
 
   //make this a based on the query
-  let newTableTotals = {
+  let placeholderTotals = {
     dailyProteinIntake: 0,
     dailyCarbIntake: 0,
     dailyFatIntake: 0,
     dailyCalorieIntake: 0
   }
-
-
-
-  let rows = 1;
   
   
   return(
     <div className={styles.page}>
-      
-      {logQuery.data?.map((element, index) =>(
-       <select id={String(index)} onChange={(e) => setCurrentTable(e.target.value)}>{element.id}</select>
-      )
-    )}
-      <table id={displayTable?.id || todaysDate}>
-        <ColumnTitles date={displayTable?.id || todaysDate}/>
-          {displayTable?.rows.map((row, index) => 
+      <span>
+        <label>Select Table - </label> 
+        {logQuery.data?.map((log) =>(
+          <select id={String(log.logID)} 
+            onChange={(e) => setSelectedTable(prev => ({...prev, logID: Number(e.target.value)}))}>
+              <option>{log.creationDate.split("T")[0]}</option>
+          </select>
+        ))}
+    </span>
+    {/* <span>
+      <label>Select Table - </label> 
+      <select>
+        <option>{currentDate}</option>
+      </select>
+    </span> */}
+      <table id={String(selectedTable.logID)}>
+        <ColumnTitles date={selectedTable.creationDate}/>
+        <tbody>
+          {entries.data?.map(() => 
             <InputRow props={{query: foodQuery}}/>) || <InputRow props={{query: foodQuery}}/>} 
-        <ColumnTotals totals={displayTable?.totals || newTableTotals}/>
+        </tbody>
+        <ColumnTotals totals={placeholderTotals}/>
       </table>
-      <button>Add item</button>
-      <button>Save Table</button>
 
+      <span>
+        <button>Add item</button>
+        <button>Save Table</button>
+      </span>
+      
 
     </div>
   )
 }
-//todo create a way to duplicate input field, cloneElement is not recommended. 'Not found' if not in database. function quantity*values
-//todo make inputrow display at least min 1 row and able to display the loaded table rows.
+
 
 function ColumnTitles({date}: {date:string}){
   const columnTitles = ['Consumable', 'Serving Size','Calories per serving size', 'Servings', 'Protein', 'Fat', 'Carb', 'Calorie Total']
@@ -146,6 +193,7 @@ function ColumnTitles({date}: {date:string}){
 }
 
 function ColumnTotals({totals} : {totals : Totals}){
+  //Seprate query for totals?
   return(
   <tfoot>
     <tr>
@@ -190,26 +238,33 @@ function CreateDailyTable(dailyLog: DailyTable){
 }
 
 function InputRow({props} : {props : FoodQueryProp}){
+  const [quantity, setQuantity] = useState(0)
+  // const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => { 
+  //   setEntry(prev => ({
+  //     ...prev,
+  //     [e.target.name] : e.target.value 
+  //   }))
+  // }
   const [foodName, setFoodName] = useState('')
   const foodItem = props.query.data?.find(food => food.name === foodName);
-  const [calorieTotal, setCalorieTotal] = useState(0)
+  const calorieTotal = Math.round((foodItem?.calories ?? 0) * quantity);
   return(
     <>
     <datalist id='foodDatabase'>
       {props.query.data?.map((food) => (
-        <option key={food.id}>
+        <option key={food.consumableID}>
           {food.name}
         </option>
       ))}
     </datalist>
     
     <tr className={styles.tableRow}>
-      <td><input name='foodname' type='text' list='foodDatabase' placeholder='Enter food/drink' onChange={(e) => setFoodName(e.target.value)}/></td>
+      <td><input name='foodName' type='text' list='foodDatabase' placeholder='Enter food/drink' onChange={(e) => setFoodName(e.target.value)}/></td>
       {foodItem === undefined ? <td>Not Found</td>: (
-        <React.Fragment key={foodItem?.id}>
+        <React.Fragment key={foodItem.consumableID}>
           <td>{foodItem.volume}</td>
           <td>{foodItem.calories}</td>
-          <td><input name='quantity' type='number'  onChange={(e) => (setCalorieTotal(Math.round(foodItem.calories * e.target.valueAsNumber)))}/></td>
+          <td><input name='quantity' type='number' onChange={(e) => (setQuantity(e.target.valueAsNumber))}/></td>
           
           <td>{foodItem.protein}</td>
           <td>{foodItem.fat}</td>

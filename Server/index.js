@@ -170,16 +170,17 @@ app.get(`/api/foodList`, async(req, res)=> {
     }
 })
 
-app.get('/api/userLogs', async(req, res) => {
+app.get(`/api/userLogs`, async(req, res) => {
     try{
-        const {id} = req.body
+        const {id} = req.query
         const result = await health.query(
-            'SELECT * FROM logs WHERE user_id = $1' , id
+            'SELECT * FROM logs WHERE user_id = $1' , [id]
         )
+        console.log("We got data? here maybe I dunno")
         const rows = Array.isArray(result.rows) ? result.rows : [];
         res.json(rows.map(row => ({
-            log: row.log_id,
-            date: row.log_date
+            logID: row.log_id,
+            creationDate: row.log_date
         })
     ))
    }
@@ -189,6 +190,19 @@ app.get('/api/userLogs', async(req, res) => {
    }
 })
 
+
+app.get(`/api/logEntries`, async(req, res) => {
+    try{
+        const {id} = req.body;
+        const result = await health.query(
+            'SELECT * FROM entries JOIN entries ON entries.consumable_id = dietary_values.consumable_id WHERE log_id = $1'  , [id]
+        )
+    }
+    catch(error){
+        console.error(error);
+        res
+    }
+})
 //Next time I commit staged changes, I gotta do this: 
 //git rm -r --cached .git add . >git commit -m"removed all files from gitignore" > git push origin master
 

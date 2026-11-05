@@ -25,16 +25,16 @@ td,th{
     padding: 5px;
 }
 
-th, input, input::placeholder{
+.page th, .page input, .page input::placeholder{
     background-color: var(--accent-one);
     color: var(--accent-one-text-color);
 }
-td, button {
+.page td, .page button {
     background-color: var(--accent-two);
     color: var(--accent-two-text-color);
 }
 
-td > input[type=number]{
+.page td > input[type=number]{
     max-width: 4ch;
     -webkit-appearance: textfield;
     -moz-appearance:    textfield;

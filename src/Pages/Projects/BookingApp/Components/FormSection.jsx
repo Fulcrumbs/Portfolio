@@ -1,6 +1,7 @@
 import { useContext } from "react";
 import { registerBooking } from "../Services/API"
 import { DatabaseContext } from "../Services/BookingContext";
+import styles from "../AppointmentSys.module.css"
 
 export default function FormSection(){
     const {formData , setFormData, setBooking} = useContext(DatabaseContext)
@@ -9,7 +10,7 @@ export default function FormSection(){
     };
     return(
         <>
-        <form className="form" onSubmit={(e)=>registerBooking({e, formData, setBooking})}>
+        <form className={styles.form} onSubmit={(e)=>registerBooking({e, formData, setBooking})}>
             <fieldset>
                 <label>Enter First Name:</label><br/>
                 <input type="text" name="fname" placeholder="John" value={formData.fname} onChange={handleFormData} required></input><br/>
@@ -21,6 +22,6 @@ export default function FormSection(){
                 <input type="submit" value="Submit"></input>
             </fieldset>
         </form>
-        <button className="logoutButton">Logout</button>
+        <button className={styles.logoutButton}>Logout</button>
         </>
 )};

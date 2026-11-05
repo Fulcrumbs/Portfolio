@@ -4,7 +4,7 @@ import NaviconMenu from "../Navicon";
 
 export default function Settings(){
     
-    const narrowLabel = '⚙️';//⚙  ⚙⛭
+    const narrowLabel = '⚙️';//⚙  ⚙⛭<img width='30px' height='30px' color="" src={'/Assets/svgs/gear.svg'} alt="gear"/>
     const wideLabel = '⚙️ Settings';
     const content = (
         <div className={styles.page}>

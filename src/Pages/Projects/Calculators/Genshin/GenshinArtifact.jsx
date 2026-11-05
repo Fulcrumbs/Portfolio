@@ -250,7 +250,7 @@ function GenshinArtifact(){
 
           <div className="SmlCont">
             <img
-              src={"/images/Icon_Flower_of_Life.png"}
+              src={"/Assets/Images/Icon_Flower_of_Life.png"}
               alt="flower icon"
               width="60px"
               height="60px"
