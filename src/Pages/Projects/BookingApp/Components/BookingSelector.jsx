@@ -7,7 +7,7 @@ import styles from "../AppointmentSys.module.css"
 export default function BookingSelector(){
     const {formData, booking, setBooking, selected, setSelected} = useContext(DatabaseContext)
     const handleSelect = (e) => {
-        const choice = booking.find(booking => booking.id === Number(e.target.value )) 
+        const choice = booking.find(booking => booking.id === Number(e.target.value ));
         setSelected(choice);
         console.log("selected:", choice);
     };

@@ -18,6 +18,11 @@
   font-style: normal;
   font-weight: normal;
 }
+
+@font-face {
+  font-family: 'SynNova';
+  src: url('/Assets/Fonts/SYNNovaVFGX.ttf') format('truetype');
+}
 .oldroot{
   --background-color: rgba(239, 239, 239, 0.8); /*#333*/
   --font: rgba(20, 28, 26, 1);
@@ -69,6 +74,11 @@
 input, button{
   font-family: inherit;
   color: inherit;
+}
+
+select{
+  background: var(--accent-one);
+  color:var(--accent-one-text-color)
 }
 
 :has(#green-theme-toggle:checked){

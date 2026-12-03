@@ -5,8 +5,16 @@ import BookingDisplay from "./Components/BookingDisplay";
 import BookingSelector from "./Components/BookingSelector";
 import { DatabaseContext } from "./Services/BookingContext";
 import LoginPage from "./Components/LoginPage";
-import styles from './AppointmentSys.module.css'
+import styles from './AppointmentSys.module.css';
+import InfoModal from "../../../Styles/infoPopover";
 
+
+const content = <p>
+        This is the info about my page.
+        I wanted to have these in each of my projects and pages so I can list more detailed info about each page, the goal, the components and 
+        libraries, the learnings and difficulties, things I was proud of for each one. Just a bit of insight.
+        For example, this login is fake, doesn't do anything.
+        </p>
 
 function BookingApp(){
     /**use effect will fetch data from the api setup in server/index, which then queries the data from the database and returns it here
@@ -14,7 +22,7 @@ function BookingApp(){
      *      !ID is actually setup to auto increment in postgres via the identity constraint
      */
 
-    const [loginStatus, setLoginStatus] = useState(false)
+    const [loginStatus, setLoginStatus] = useState(false);
     const [booking, setBooking] = useState([]);
 
     const [selected, setSelected] = useState({
@@ -35,10 +43,11 @@ function BookingApp(){
     const contextValues= {booking, setBooking, formData, setFormData, selected, setSelected}
     useEffect(()=> {
         fetchBooking({setBooking})
-    },[])
+    },[]);
     
     return( 
-        <>
+        <div className={styles.page}>
+        <InfoModal content={content}/>
         {loginStatus !== true ? 
             <LoginPage setLoginStatus={setLoginStatus}/>
         :
@@ -49,7 +58,7 @@ function BookingApp(){
                 <BookingDisplay/>
             </DatabaseContext.Provider>
         </div>}
-        </>
+        </div>
     );
 };
 

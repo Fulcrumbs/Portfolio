@@ -13,9 +13,11 @@ export default function LoginPage({setLoginStatus}){
             console.log("Signed in successfully")
             setLoginStatus(true)
         }
+        else alert('Requires input')
     }
 
-    const handleSubmit = () =>{
+    const handleSubmit = (e) =>{
+        e.preventDefault()
         login(credentials)
     }
 
@@ -26,11 +28,11 @@ export default function LoginPage({setLoginStatus}){
     return(
         <div className={styles.loginPage}>
             <h1>Welcome to Jason's Booking application</h1>
-        <form onSubmit={handleSubmit} className={styles.loginBar} >
-            <input name="username" placeholder="Username" onChange={handleChange}></input>
-            <input name="password" placeholder="Password" onChange={handleChange}></input>
-            <button>Login</button>
-        </form>
+            <form onSubmit={handleSubmit} className={styles.loginBar} >
+                <input name="username" placeholder="Username" onChange={handleChange}></input>
+                <input name="password" placeholder="Password" onChange={handleChange}></input>
+                <button>Login</button>
+            </form>
         </div>
     )
 }

@@ -1,10 +1,23 @@
 import CarouselScroll from "../../Styles/Carousel";
 import styles from "./Home.module.css"
+import InfoModal from "../../Styles/infoPopover";
 
+const infoModalContent = (
+    <>
+        <p>This is my little extra info about some of the technical aspects I might want to mention for some of my pages.</p>
+        <ul>
+            <li>
+                <p>The svg carousel is a neat little thing, I see it a lot in other people's portfolios and thought "Wow that looks advanced!".<br></br>
+                Understood Animate and translating the x axis, but how do they make it loop seemlessly?<br></br> 
+                The 'trick' being that there's a duplicate element, seems so obvious in hindsight but I thought it was some super complex animation thing going on.</p>
+            </li>
+        </ul>
+    </>
+)
 function ResumePage () {
     return(
         <div className={styles.page}>
-            
+            <InfoModal content={infoModalContent}/>
             <div className={styles.landing}>
                 <h1>Welcome, Thanks for visiting!</h1>
                 <br/>
@@ -12,10 +25,10 @@ function ResumePage () {
                     I appreciate your visit to my portfolio site, I'm an open book, all the nitty-gritty, messy, practical.. uh practice is on display, 
                     getting the reps in and prettying it up over time.
                 <br/><br/>
-                    Programming is just really cool, it's genuinely amazing and awe-inspiring what mankind has been able to accomplish and create with it, 
-                    we have the opportunity to walk the path the giants of the past have laid for the future generations.<br/><br/>
-                    No matter how small, I hope to leave my contributions as well, making functional applications that solve the problem of intitial 
-                    motivational friction for individuals to help others or themselves is my motivation.
+                    Technology is a very interesting topic, incredible what mankind has been able to accomplish and create with it, I enjoy learning
+                    about hardware, software, programming, mechatronics, networking and yeah, basically everything is interesting.<br/><br/>
+                    I enjoy dabbling in creating functional applications that align with my interests in reducing friction towards recording keeping 
+                    and small useful tools to help others help themselves.
                 <br/>
                     {/* CSS not a strong interest for me
                     BUT... Spending hours trying to work out how to move something to a specific area, how to
@@ -31,9 +44,10 @@ function ResumePage () {
                     alt="Pic"/>
                     My name is Jason and currently a Disability Support Worker of 10 years. It has been a life enriching and character growing career.<br/>
                     I have completed a Cert IV in IT{`(Programming)`} through online study with TAFE and continue to support individuals within my role 
-                    while participating in self-directed learning and searching for an opportunity within software development. 
+                    while participating in self-directed learning and searching for an opportunity within the tech field. 
                         <br/><br/>
-                    As an aspiring developer and pragmatic learner, I have focused my learning in a multitude of software development areas and 
+                    I remain passionate about helping others and would love to combine my experience in support with my interest in technology.
+                    As a pragmatic learner, I have focused my learning in a multitude of IT areas and 
                     I'd love to get hands-on and experience real world workflows and software utilization.
                     It's a extremely interesting field that is unbelievably deep and would love to be apart of it professionally.
                 </p>
@@ -41,7 +55,7 @@ function ResumePage () {
             <div className={styles.section} >
                 <h2 className={styles.title}>Skills & Projects</h2>
                 <p className={`${styles.skills} ${styles.content}`}>
-                    My projects are just things I thought were interesting, cool or potentially useful and allow me to practice my React, C#, database, 
+                    My website projects are just things I thought were interesting, cool or potentially useful and allow me to practice my React, C#, database, 
                     Python, HTML, CSS and JavaScript skills.<br/>
         
                     Here are some of the languages, libraries, tools and frameworks I've gained experience and understanding in so far:<br/>
@@ -70,8 +84,7 @@ function ResumePage () {
                             <li>Utilises the users localstorage to store and recall tasks.</li>
                             <li>Uses dnd-kit to allow users to prioritize and arrange them into columns.</li>
                             <li>Allows the ability to rearrange tasks in their columns through defined droppable areas and sortable components.</li>
-                            <li>Basic CRUD operations on tasks.</li>
-                            </ul> {//it's not perfect but 'good enough' to move back {`(or forward)`} to some of my other projects.<br/>}*/}
+                            <li>Basic CRUD operations on tasks.</li>*/}
                        
                     
                     <div className={styles.card}>
@@ -86,8 +99,6 @@ function ResumePage () {
                             I've found other trackers tedious to use and I want to create one that makes the process as silky smooth as possible to 
                             reduce the friction against consistency.
                         </p>
-                        
-                        
                     </div>
                     
 

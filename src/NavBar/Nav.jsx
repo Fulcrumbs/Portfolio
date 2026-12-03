@@ -7,6 +7,7 @@ import "./Nav.css"
 import CheckoutButton from "../Pages/Checkout.jsx";
 import NaviconMenu from "../Navicon.jsx";
 import Settings from "./Settings.jsx";
+import InfoModal from "../Styles/infoPopover.tsx";
 
 const CalcPages = lazy(() => import("../Pages/Projects/Calculators/CalcPage.jsx"))
 const Board = lazy(() => import("../Pages/LearningCourses/TicTacToe/TicTacToe.jsx"));
@@ -59,8 +60,8 @@ const menulinks = [
       SmallLabel: ['+', '-'],
       Submenu: [
           // {Path:"Calculators/GenshinArtifact.jsx", Element: <GenshinArtifact/>, Label:"Artifact Calculator"},
-          {Path:"YGOReplays&Images/ReplayImages.jsx", Element:<ReplayImages/>, Label:"Image Gallery"},
-          {Path:"BookingApp/AppointmentSys.jsx", Element:<BookingApp/>, Label:"Bookings"},
+          {Path:"YGOReplays&Images/ReplayImages.jsx", Element:<ReplayImages/>, Label:"Image Gallery", content:'Image gallery description'},
+          {Path:"BookingApp/AppointmentSys.jsx", Element:<BookingApp/>, Label:"Bookings", content:'Image gallery description'},
           {Path:"TodoApp/TodoApp.jsx", Element:<TodoApp/>, Label:"To-Do"},
           // {Path:"Calculators/BinominalProb.jsx", Element:<BinomialProb/>, Label:"Probability Calc"},
           {Path:"Calculators/CalcPage.jsx", Element:<CalcPages/>, Label:"Calculators" },
@@ -91,6 +92,7 @@ const navmenu = (
               {menulinks.Submenu.map((submenuItem, index) => (
                 <li className="sublist menu-items" key={index}>
                   <Link to={submenuItem.Path} className="tab-link">{submenuItem.Label} </Link>
+                  
                 </li>
               ))}
             </nav>
@@ -102,6 +104,11 @@ const navmenu = (
    
   </nav>
 )
+
+// const pageInfo = menulinks.Submenu.map((element, index) => 
+//   (content=element.content
+
+//   ))
 
 const Nav = () =>{
   return (
@@ -136,7 +143,7 @@ const Nav = () =>{
           
         </nav>
       </div>
-
+      {/* <InfoModal content={document.querySelector('nav [aria-current="page"]').submenuItem.content}/> */}
       <Settings/>
       </div>
 

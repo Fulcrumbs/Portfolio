@@ -1,17 +1,29 @@
 
-.appointments{
-    height: calc(100vh - 5vh);
+.page{
+    height: var(--page-height);
     display: grid;
-    gap: 10px;
-    padding:10px;
-    grid-template-areas: "form edit display";
+    /* gap: 10px;
+    padding:10px; */
+    /* grid-template-areas: "form edit display"; */
     border-image: linear-gradient(blue, red) 30;
     font-family: 'Archivo Narrow';
-    background-color: rgba(0, 0, 0, 0.4);
+    /* background-color: rgba(0, 0, 0, 0.4); */
+    color: var(--body-text-color);
     /* background-image: url(https://cdn.stocksnap.io/img-thumbs/960w/industrial-aluminum_DUAHADNK7E.jpg) ;
     background-repeat: no-repeat;
     background-size: cover; */
     
+}
+.appointments{
+    /* height: calc(100vh - 5vh); */
+    display: grid;
+    gap: 10px;
+    padding:10px;
+    grid-template-areas: "form edit display";
+    /* border-image: linear-gradient(blue, red) 30; */
+    font-family: 'Archivo Narrow';
+    background-color: rgba(0, 0, 0, 0.4);
+    color: var(--body-text-color);
 }
 
 .appointments button, select{
@@ -21,11 +33,11 @@
 .form{
     grid-area: form;
     max-height: 50%;
-    caret-color: white;
+    caret-color: var(--body-text-color);
 }
-.form input{
-    color: white;
-    background-color: rgba(0, 0, 0, 0.2)
+.page input{
+    color: var(--accent-two-text-color);
+    background: var(--accent-two);
 }
 
 .display{
@@ -43,11 +55,14 @@
     /* backdrop-filter: invert(60%); */
     
 }
-
-.selection button{
+.page button{
+    color: var(--accent-two-text-color);
+    background:var(--accent-two) ;
+}
+/* .selection button{
     color: white;
     background-color: rgba(234, 225, 223, 1)
-}
+} */
 
 .selection option:checked{
     box-shadow: inset 0px 0px 6px 2px rgba(101, 155, 94, 1); 
@@ -66,14 +81,14 @@
 
 .loginPage{
     display: grid;
-    height: calc(100vh - 5vh);
+    /* height: calc(100vh - 5vh); */
     /* grid-template-areas: "h1" "form"; */
     /* justify-content: center; */
     justify-content: center;
     /* align-items: center; */
     align-content: center;
     grid-template-columns: 20%;
-    gap: 20px;
+    gap: 1.5rem;
     
 }
 

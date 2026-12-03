@@ -3,7 +3,7 @@ import {fetchEntries, fetchFood, fetchLogs} from './API.js'
 import styles from "./HealthApp.module.css"
 import { ChangeEvent, Dispatch, SetStateAction, useEffect, useState } from 'react';
 import React from 'react';
-
+import InfoModal from "../../../Styles/infoPopover.js";
 /**
  * So my querying has to go like this:
  * 
@@ -19,7 +19,6 @@ import React from 'react';
 
 
 const queryClient = new QueryClient();
-
 //interface is like a blueprint for how an object should look, what keys it will have and what types those keys will be.
 export interface Food{
     consumableID: number;
@@ -30,9 +29,9 @@ export interface Food{
     carb: number;
     volume: number;
 }
-interface FoodQueryProp{
-  query: UseQueryResult<Food[]>
-}
+// interface FoodQueryProp{
+//   query: UseQueryResult<Food[]>
+// }
 
 // export interface FullLog{
 //   AllEntries: Array<DailyTable[]>
@@ -42,20 +41,26 @@ interface FoodQueryProp{
   //With that info the calorietotal column can be obtained by querying the id and retunring the calories column 
   //Similar here, becomes redundant because we can add up all the calorietotal columns similar to the above.
   //query table, return all rows 
-export interface DailyTable{
+export interface Table{
   logID: number; 
   creationDate: string; 
 }
 interface DailyTableQueryProp{
-  query: UseQueryResult<DailyTable[]>
+  query: UseQueryResult<Table[]>
 }
 
 export interface Entries{
   entryID: number;
   servingSize: number;
 }
+
 interface EntriesQueryProp{
   query: UseQueryResult<Entries[]>
+}
+
+interface setterFunctions{
+  setQuantity: React.SetStateAction<Number>
+  food_id: React.SetStateAction<Number>
 }
 
 interface Totals{
@@ -65,7 +70,7 @@ interface Totals{
   dailyCalorieIntake: number;
 }
 function LoadTable(){
-  //
+  //This is redundant from the query? 
 }
 
 function SaveTable(){
@@ -91,92 +96,100 @@ function RemoveRow(){
 }
 
 function LogDisplay() {
+  const infoContent = "Hello, this is the info about my page."
   const date = new Date()
   const currentDate = date.toLocaleDateString()
   const [selectedTable, setSelectedTable] = useState({
     logID: 1, //Can't really hardcode this
-    creationDate: currentDate
+    creationDate: currentDate //this is a string
   })
-  const mockUser = {
-    userID: 0,
-    name: 'Jason'};
 
-  const foodQuery = useQuery({
-    queryKey: ['foodData'],
-    queryFn: fetchFood
-  })  
+  const mockUser = { //is an actual entry in my database but I need to implement actual user creation/login stuff so for now this is the user.
+    userID: 0,
+    name: 'Jason'
+  };
+  
   const logQuery = useQuery({
     queryKey: ['tableLogs', mockUser.userID],
     queryFn: () => fetchLogs({userID: mockUser.userID})
-  })
+  });
   // const displayTable = { // logQuery.data?.find(table => table.id === currentTable)
   //     id: logQuery.logID || 0,
   //     dateCreated: logQuery.creationDate || currentDate
   //   }
 
-
   const entries = useQuery({
     queryKey:['entries', selectedTable.logID],
     queryFn: () => fetchEntries({logID: selectedTable.logID})
- })
+  });
 
   const saveTableandEntries = useMutation({
     // mutationFn: () => save()
-  })
+  });
 
   // const logEntries = {
   //   itemID : entries.entryID,
   //   servingSize: entries.servingSize
   // }
-
-
+  //setSelectedTable(prev => ({...prev, logID: Number(e.target.value)}))
+//(e) => setSelectedQueryDate(e.target.value)
+  //setSelectedTable(prev => ({...prev, logID:  logQuery.data?.find(table => selectedQueryDate === table.creationDate ), creationDate: e.target.value}))
   
-
-  //make this a based on the query
-  let placeholderTotals = {
-    dailyProteinIntake: 0,
-    dailyCarbIntake: 0,
-    dailyFatIntake: 0,
-    dailyCalorieIntake: 0
-  }
-  
-  
+  // const [selectedQueryDate, setSelectedQueryDate] = useState('');
+  // const displayTable = logQuery.data?.find(table => selectedQueryDate === table.creationDate )
   return(
     <div className={styles.page}>
+      <InfoModal content={infoContent}/>
       <span>
         <label>Select Table - </label> 
-        {logQuery.data?.map((log) =>(
-          <select id={String(log.logID)} 
-            onChange={(e) => setSelectedTable(prev => ({...prev, logID: Number(e.target.value)}))}>
+        {logQuery.data?.map((log, index) =>(
+          <select id={String(log.logID)} key={log.logID + index} name='creationDate' 
+            onChange={(e: React.ChangeEvent<HTMLSelectElement>) => 
+            setSelectedTable(prev => ({...prev, logID:  Number(logQuery.data?.find(table => e.target.value === table.creationDate)?.logID), creationDate: e.target.value}))}> 
+              <option>-</option>
               <option>{log.creationDate.split("T")[0]}</option>
           </select>
         ))}
-    </span>
-    {/* <span>
-      <label>Select Table - </label> 
-      <select>
-        <option>{currentDate}</option>
-      </select>
-    </span> */}
-      <table id={String(selectedTable.logID)}>
-        <ColumnTitles date={selectedTable.creationDate}/>
-        <tbody>
-          {entries.data?.map(() => 
-            <InputRow props={{query: foodQuery}}/>) || <InputRow props={{query: foodQuery}}/>} 
-        </tbody>
-        <ColumnTotals totals={placeholderTotals}/>
-      </table>
-
-      <span>
-        <button>Add item</button>
-        <button>Save Table</button>
       </span>
       
-
+        <LogTable selectedTable={selectedTable}/>
+      <span>
+        {/* <button>Add item</button> //won't need this actually once I implement the auto add rows */}
+        <button>Save Table</button>
+      </span>
     </div>
   )
 }
 
+function LogTable({selectedTable} : {selectedTable: Table} ){
+   let placeholderTotals = {
+    dailyProteinIntake: 0, //entries > map >for that value and add? something like that
+    dailyCarbIntake: 0,
+    dailyFatIntake: 0,
+    dailyCalorieIntake: 0
+  }
+
+  
+  const rows = [{
+    entry_id: null, //I gotta have this set before the map function
+    food_id: null,
+    quantity: null
+
+  }]
+  return(
+    <table id={String(selectedTable.logID)}>
+        <ColumnTitles date={selectedTable.creationDate}/>
+        <tbody>
+          {rows.map((element, index) => {
+            const isLastRow = index === rows.length-1;
+            return(
+              <InputRow key={element.entry_id}/>
+            )})}
+        </tbody>
+        <ColumnTotals totals={placeholderTotals}/>
+      </table>
+  )
+}
 
 function ColumnTitles({date}: {date:string}){
   const columnTitles = ['Consumable', 'Serving Size','Calories per serving size', 'Servings', 'Protein', 'Fat', 'Carb', 'Calorie Total']
@@ -220,7 +233,7 @@ function consumableInfo({item}: {item: Food} ){
   )
 }
 
-function CreateDailyTable(dailyLog: DailyTable){
+function CreateDailyTable(dailyLog: Table){
   //query dailyLog
   //IF id (which will have a date timestamp) != to date.now.currentdateformat
   //Add rows to new dailytable
@@ -237,25 +250,35 @@ function CreateDailyTable(dailyLog: DailyTable){
   })
 }
 
-function InputRow({props} : {props : FoodQueryProp}){
-  const [quantity, setQuantity] = useState(0)
+function InputRow(){//{props} : {props : FoodQueryProp}{setFunctions}: {setFunctions : setterFunctions}
+  const foodQuery = useQuery({
+    queryKey: ['foodData'],
+    queryFn: fetchFood
+  });
+  const [quantity, setQuantity] = useState(0); 
+  const [foodName, setFoodName] = useState('');
   // const handleChange = (e: React.ChangeEvent<HTMLInputElement>) => { 
   //   setEntry(prev => ({
   //     ...prev,
   //     [e.target.name] : e.target.value 
   //   }))
   // }
-  const [foodName, setFoodName] = useState('')
-  const foodItem = props.query.data?.find(food => food.name === foodName);
+  const handleChange = (e:number) => {
+    setQuantity(e)
+    //Add entry to database which would just be foodItem.consumableID and quantity. 
+    // If consumableID is not already in the queried data add it to database
+  };
+  
+  const foodItem = foodQuery.data?.find(food => food.name === foodName);
   const calorieTotal = Math.round((foodItem?.calories ?? 0) * quantity);
   return(
     <>
     <datalist id='foodDatabase'>
-      {props.query.data?.map((food) => (
+      {foodQuery.data?.map((food) => (
         <option key={food.consumableID}>
           {food.name}
         </option>
-      ))}
+      ))};
     </datalist>
     
     <tr className={styles.tableRow}>
@@ -271,21 +294,21 @@ function InputRow({props} : {props : FoodQueryProp}){
           <td>{foodItem.carb}</td>
           <td>{calorieTotal}</td>
           <button>Edit</button>
-          <button>Delete</button>
+          <button>Clear</button>
         </React.Fragment>
-      )}
+      )};
     </tr>
     </>
-  )
-}
+  );
+};
 
 export default function DietLog() {
   return(
     <QueryClientProvider client={queryClient}>
       <LogDisplay/>
     </QueryClientProvider>
-  )
-}
+  );
+};
 
 /**
  * Replicate the diet log in my obsidian vault.
